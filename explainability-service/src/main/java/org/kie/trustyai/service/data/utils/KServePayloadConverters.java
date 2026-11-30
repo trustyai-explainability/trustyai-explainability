@@ -83,6 +83,11 @@ public class KServePayloadConverters {
     public static ModelInferRequestPayload toRequestPayload(KServeInputPayload payload) throws JsonProcessingException {
         final ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
+        // Serving runtimes append their own members to the logged request body (MLServer's
+        // "parameters" block, for example). Those must never prevent the payload from being
+        // logged, so tolerate unknown fields on this mapper as well as on the payload classes.
+        // See RHAI-109177.
+        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         JsonNode rootNode = objectMapper.readTree(payload.getData());
 
         ModelInferRequestPayload payloadInfer = new ModelInferRequestPayload();
