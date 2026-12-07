@@ -39,6 +39,13 @@
             <artifactId>snappy-java</artifactId>
             <version>${version.org.xerial.snappy}</version>
           </dependency>
+          <!-- Override commons-codec for CVE-2026-119078 (fixed in 1.23.0; quarkus-bom
+               manages 1.18.0, and the newest platform BOM manages 1.21.0, still vulnerable) -->
+          <dependency>
+            <groupId>commons-codec</groupId>
+            <artifactId>commons-codec</artifactId>
+            <version>${version.commons-codec}</version>
+          </dependency>
           <!-- Override the version of protobuf-java until io-grpc moves from 3.25.3 to 3.25.5-->
           <dependency>
             <groupId>com.google.protobuf</groupId>
