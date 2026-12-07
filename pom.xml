@@ -65,6 +65,7 @@
 
         <version.io.netty>4.1.139.Final</version.io.netty>
         <version.org.xerial.snappy>1.1.10.12</version.org.xerial.snappy> <!-- CVE-2026-90559 -->
+        <version.commons-codec>1.23.0</version.commons-codec> <!-- CVE-2026-119078 -->
         <nexus.staging.plugin.version>1.6.6</nexus.staging.plugin.version>
 
         <formatter.skip>false</formatter.skip>
